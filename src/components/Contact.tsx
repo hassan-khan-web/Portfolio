@@ -101,8 +101,10 @@ export default function Contact() {
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <label className="text-sm font-medium text-foreground/70 ml-2">Name</label>
+                <label htmlFor="name" className="text-sm font-medium text-foreground/70 ml-2">Name</label>
                 <input
+                  id="name"
+                  name="name"
                   type="text"
                   required
                   className="w-full px-6 py-4 rounded-2xl bg-white/5 border border-white/10 focus:border-primary outline-none transition-all"
@@ -112,8 +114,10 @@ export default function Contact() {
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-medium text-foreground/70 ml-2">Email</label>
+                <label htmlFor="email" className="text-sm font-medium text-foreground/70 ml-2">Email</label>
                 <input
+                  id="email"
+                  name="email"
                   type="email"
                   required
                   className="w-full px-6 py-4 rounded-2xl bg-white/5 border border-white/10 focus:border-primary outline-none transition-all"
@@ -125,8 +129,10 @@ export default function Contact() {
             </div>
             
             <div className="space-y-2">
-              <label className="text-sm font-medium text-foreground/70 ml-2">Message</label>
+              <label htmlFor="message" className="text-sm font-medium text-foreground/70 ml-2">Message</label>
               <textarea
+                id="message"
+                name="message"
                 required
                 rows={5}
                 className="w-full px-6 py-4 rounded-2xl bg-white/5 border border-white/10 focus:border-primary outline-none transition-all resize-none"

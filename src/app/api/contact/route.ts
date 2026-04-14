@@ -32,6 +32,12 @@ export async function POST(req: Request) {
     );
   } catch (error: any) {
     console.error('Contact API Error:', error);
+    console.error('Error details:', {
+      message: error.message,
+      code: error.code,
+      name: error.name,
+      stack: error.stack
+    });
     return NextResponse.json(
       { message: 'Internal server error', error: error.message },
       { status: 500 }

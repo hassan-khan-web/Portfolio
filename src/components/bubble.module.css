@@ -1,0 +1,99 @@
+.bubbleChar {
+  position: relative;
+  display: inline-block;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: default;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.bubbleCharGradient {
+  background: linear-gradient(to right, #6366f1, #a855f7, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradientWrapper {
+  display: inline;
+}
+
+.bubbleChar:hover {
+  text-shadow: 0 8px 16px rgba(251, 191, 36, 0.2);
+  transform: translateY(-8px) scale(1.1);
+  font-weight: 600;
+}
+
+/* Ripple effect for adjacent characters - forward */
+.bubbleChar:hover + .bubbleChar {
+  transform: translateY(-6px) scale(1.05);
+  text-shadow: 0 6px 12px rgba(251, 191, 36, 0.15);
+}
+
+.bubbleChar:hover + .bubbleChar + .bubbleChar {
+  transform: translateY(-4px) scale(1.03);
+  text-shadow: 0 4px 8px rgba(251, 191, 36, 0.1);
+}
+
+.bubbleChar:hover + .bubbleChar + .bubbleChar + .bubbleChar {
+  transform: translateY(-2px) scale(1.02);
+  text-shadow: 0 2px 4px rgba(251, 191, 36, 0.05);
+}
+
+.bubbleChar:hover + .bubbleChar + .bubbleChar + .bubbleChar + .bubbleChar {
+  transform: translateY(-1px) scale(1.01);
+}
+
+/* Ripple effect for adjacent characters - backward (using :has) */
+.bubbleChar:has(+ .bubbleChar:hover) {
+  transform: translateY(-6px) scale(1.05);
+  text-shadow: 0 6px 12px rgba(251, 191, 36, 0.15);
+}
+
+.bubbleChar:has(+ .bubbleChar + .bubbleChar:hover) {
+  transform: translateY(-4px) scale(1.03);
+  text-shadow: 0 4px 8px rgba(251, 191, 36, 0.1);
+}
+
+.bubbleChar:has(+ .bubbleChar + .bubbleChar + .bubbleChar:hover) {
+  transform: translateY(-2px) scale(1.02);
+  text-shadow: 0 2px 4px rgba(251, 191, 36, 0.05);
+}
+
+.bubbleChar:has(+ .bubbleChar + .bubbleChar + .bubbleChar + .bubbleChar:hover) {
+  transform: translateY(-1px) scale(1.01);
+}
+
+.bubbleCharAnimated {
+  animation: bubble 0.6s ease-out forwards;
+}
+
+@keyframes bubble {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.8);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .bubbleChar:hover {
+    transform: translateY(-5px) scale(1.05);
+  }
+
+  .bubbleChar:hover + .bubbleChar {
+    transform: translateY(-3px) scale(1.03);
+  }
+
+  .bubbleChar:hover + .bubbleChar + .bubbleChar {
+    transform: translateY(-2px) scale(1.02);
+  }
+}

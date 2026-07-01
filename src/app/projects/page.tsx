@@ -23,7 +23,7 @@ const allProjects = [
     longDescription: 'A privacy-first AI coding assistant that runs entirely locally using Ollama. Features the NEXUS Protocol - a 4-phase development cycle: audit, dependency mapping, atomic execution, and verification. Includes project analysis, code generation, and automated testing.',
     tags: ['Python', 'Ollama', 'CLI', 'Typer', 'Rich Terminal UI'],
     links: { github: 'https://github.com/hassan-khan-web/Corex-CLI-Agent', live: '#' },
-    image: '/corex-cli-agent.png ',
+    image: '/corex-cli-agent.png',
     year: '2026'
   },
   {
@@ -188,7 +188,7 @@ export default function ProjectsPage() {
               { label: 'Total Projects', value: allProjects.length },
               { label: 'Technologies', value: '18+' },
               { label: 'Lines of Code', value: '150K+' },
-              { label: 'Years Experience', value: '5+' }
+              { label: 'Years Experience', value: '1.5+' }
             ].map((stat, index) => (
               <motion.div
                 key={stat.label}

@@ -5,43 +5,9 @@ import { motion } from 'framer-motion';
 import { ExternalLink, Github, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { urlForImage } from '@/sanity/lib/image';
 
-const projects = [
-  {
-    id: 1,
-    title: 'ArchonAI',
-    description: 'Enterprise-grade AI project intelligence engine for architectural analysis.',
-    tags: ['Next.js', 'FastAPI', 'PostgreSQL', 'Celery'],
-    links: { github: 'https://github.com/hassan-khan-web/ArchonAI', live: '#' },
-    image: '/archonAI.png'
-  },
-  {
-    id: 2,
-    title: 'CoreX CLI Agent',
-    description: 'Local-first autonomous coding agent powered by Ollama with NEXUS Protocol.',
-    tags: ['Python', 'Ollama', 'CLI', 'AI'],
-    links: { github: 'https://github.com/hassan-khan-web/Corex-CLI-Agent', live: '#' },
-    image: '/corex-cli-agent.png'
-  },
-  {
-    id: 3,
-    title: 'Flux',
-    description: 'AI-powered knowledge acquisition engine for RAG systems and web intelligence.',
-    tags: ['FastAPI', 'Redis', 'PostgreSQL', 'LLM'],
-    links: { github: 'https://github.com/hassan-khan-web/Flux', live: '#' },
-    image: '/flux.png'
-  },
-  {
-    id: 4,
-    title: 'ScholarForge',
-    description: 'AI-powered research assistant and academic report generation platform.',
-    tags: ['FastAPI', 'React', 'PostgreSQL', 'OpenRouter', 'Celery'],
-    links: { github: 'https://github.com/hassan-khan-web/ScholarForge', live: '#' },
-    image: '/scholarforge.png'
-  }
-];
-
-const SpotlightButton = () => {
+const SpotlightButton = ({ totalProjects }: { totalProjects: number }) => {
   const btnRef = useRef<HTMLButtonElement>(null);
   const spanRef = useRef<HTMLSpanElement>(null);
 
@@ -82,7 +48,7 @@ const SpotlightButton = () => {
       className="relative w-full max-w-xs overflow-hidden rounded-lg bg-primary/20 border border-primary/50 px-8 py-4 text-lg font-bold text-white shadow-lg hover:border-primary/70 transition-colors"
     >
       <span className="pointer-events-none relative z-10 mix-blend-screen font-semibold">
-        View All {projects.length} Projects
+        View All {totalProjects} Projects
       </span>
       <span
         ref={spanRef}
@@ -92,7 +58,7 @@ const SpotlightButton = () => {
   );
 };
 
-export default function Projects() {
+export default function Projects({ projects = [] }: { projects?: any[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   const displayProjects = projects.slice(0, 3);
@@ -116,55 +82,73 @@ export default function Projects() {
         <div ref={containerRef} className="relative">
           {/* Carousel */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {displayProjects.map((project, index) => (
+            {displayProjects.map((project, index) => {
+              const imageObj = project.coverImage || project.image;
+              const imageUrl = imageObj 
+                ? typeof imageObj === 'string' 
+                  ? imageObj 
+                  : urlForImage(imageObj)?.url() || '/placeholder.jpg'
+                : '/placeholder.jpg';
+                
+              return (
               <motion.div
-                key={`${project.id}-${index}`}
+                key={`${project._id}-${index}`}
                 initial={{ opacity: 0, x: 50 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -50 }}
                 transition={{ duration: 0.5 }}
-                className="group glass rounded-3xl overflow-hidden hover:border-primary/50 transition-all duration-500"
+                className="group glass rounded-3xl overflow-hidden hover:border-primary/50 transition-all duration-500 flex flex-col"
               >
-                <div className="relative h-64 overflow-hidden">
+                <div className="relative h-64 overflow-hidden shrink-0">
                   <Image 
-                    src={project.image} 
+                    src={imageUrl} 
                     alt={project.title}
                     fill
                     className="object-cover group-hover:scale-110 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
-                    <div className="flex gap-4">
-                      <a href={project.links.github} target="_blank" rel="noopener noreferrer" className="p-3 bg-white/10 rounded-full hover:bg-white/20 transition-colors">
-                        <Github size={20} />
-                      </a>
-                      <a href={project.links.live} target="_blank" rel="noopener noreferrer" className="p-3 bg-primary rounded-full hover:bg-primary/80 transition-colors">
-                        <ExternalLink size={20} />
-                      </a>
-                    </div>
-                  </div>
+
                 </div>
                 
-                <div className="p-8">
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.tags.map(tag => (
-                      <span key={tag} className="text-[10px] uppercase tracking-widest font-bold px-2 py-1 rounded bg-white/5 border border-white/10 text-primary">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                <div className="p-8 flex flex-col flex-grow">
+
                   <h3 className="text-2xl font-bold mb-2 group-hover:text-primary transition-colors">{project.title}</h3>
                   <p className="text-foreground/60 text-sm leading-relaxed mb-6">{project.description}</p>
                   
-                  <Link 
-                    href={`/projects/${project.id}`}
-                    className="inline-flex items-center gap-2 text-primary hover:gap-3 transition-all font-semibold"
-                  >
-                    View Details
-                    <ArrowRight size={16} />
-                  </Link>
+                  {/* Action Buttons */}
+                  <div className="flex gap-3 pt-4 border-t border-white/10 flex-wrap mt-auto">
+                    <Link 
+                      href={`/projects/${project._id}`}
+                      className="flex-1 min-w-[100px] py-2 px-4 bg-primary/20 border border-primary rounded-lg hover:bg-primary/30 transition-colors text-center text-sm font-semibold text-primary flex items-center justify-center gap-2"
+                    >
+                      Details
+                      <ArrowRight size={16} />
+                    </Link>
+                    {project.github && (
+                      <a 
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 min-w-[100px] py-2 px-4 bg-white/10 rounded-lg hover:bg-white/20 transition-colors text-center text-sm font-semibold flex items-center justify-center gap-2"
+                      >
+                        <Github size={16} />
+                        Code
+                      </a>
+                    )}
+                    {project.live && project.live !== '#' && (
+                      <a 
+                        href={project.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 min-w-[100px] py-2 px-4 bg-white/10 rounded-lg hover:bg-white/20 transition-colors text-center text-sm font-semibold flex items-center justify-center gap-2"
+                      >
+                        <ExternalLink size={16} />
+                        Live
+                      </a>
+                    )}
+                  </div>
                 </div>
               </motion.div>
-            ))}
+            )})}
           </div>
 
           {/* View All Button */}
@@ -176,7 +160,7 @@ export default function Projects() {
               className="text-center mt-16"
             >
               <Link href="/projects">
-                <SpotlightButton />
+                <SpotlightButton totalProjects={projects.length} />
               </Link>
             </motion.div>
           )}
